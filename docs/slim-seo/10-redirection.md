@@ -12,7 +12,7 @@ Go to **Settings > Slim SEO** and select the **Redirection** tab, then click the
 
 A new popup will appear that lets you enter the redirect details:
 
-![redirect settings](https://imgur.elightup.com/E6laZ26.png)
+![redirect settings](img/redirection-settings.webp)
 
 After entering the redirect details, click the **Add Redirect** button to finish. After that, the redirect will appear in the redirect table.
 
@@ -40,9 +40,16 @@ The redirect type indicates which HTTP header is returned to browsers or search 
 
 ### Passing query parameters
 
-When you redirect a campaign URL, you often want to keep its tracking parameters, such as `utm_source` or `utm_campaign`. To do that, turn ON **Ignore parameters**, then turn ON **Pass query string parameters to the destination URL**.
+When you redirect a campaign URL, you often want to keep its tracking parameters, such as `utm_source` or `utm_campaign`. To do that, turn ON **Pass query string parameters to the destination URL**.
 
-Example: you redirect `old-post` to `https://example.com/new-post/`. A visitor opens:
+The two options for query parameters work separately:
+
+- **Ignore parameters** controls the matching: if it is ON, the plugin does not use the query parameters when it compares the requested URL with the From URL.
+- **Pass parameters** controls the destination: if it is ON, the plugin adds the query parameters of the requested URL to the To URL.
+
+For **Exact Match** and **End With**, a requested URL with query parameters (such as `old-post/?utm_source=facebook`) does not match `old-post`. Thus, for these conditions, turn ON both options.
+
+Example: you redirect `old-post` to `https://example.com/new-post/` with both options ON. A visitor opens:
 
 ```text
 https://example.com/old-post/?utm_source=facebook&utm_campaign=sale
@@ -56,7 +63,7 @@ https://example.com/new-post/?utm_source=facebook&utm_campaign=sale
 
 Some notes:
 
-- The option shows only when **Ignore parameters** is ON. It is not available for **Regex** redirects (use `$1` in the To URL instead) and for **410** redirects.
+- The option is not available for **Regex** redirects (use `$1` in the To URL instead) and for **410** redirects.
 - If the To URL already has query parameters, the plugin keeps them and adds the new parameters after them. For example, `new-post/?ref=promo` becomes `new-post/?ref=promo&utm_source=facebook`.
 - If a parameter is in both URLs, the plugin uses the value in the To URL.
 - The plugin passes **all** parameters, not only UTM tags. If the To URL is on another website, that website gets all the parameters too.
@@ -105,7 +112,7 @@ To|String|Destination URL||https://example.com/new-post/
 Note|String|Something to remind you about the redirects||
 Enable|Number|Is the redirect enabled?|0, 1|1
 Ignore Parameters|Number|Ignore URL's parameters if URL has parameters|0, 1|0
-Pass Parameters|Number|Add the requested URL's parameters to the destination URL. Used only when Ignore Parameters is 1, and not for regex or 410 redirects|0, 1|0
+Pass Parameters|Number|Add the requested URL's parameters to the destination URL. Not used for regex or 410 redirects|0, 1|0
 
 You can also click **Download sample CSV file** to get a sample file and use it to fill up your redirects.
 
