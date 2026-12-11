@@ -26,6 +26,7 @@ To URL|The destination URL that you want to redirect to.
 Note|Something that reminds you about this redirection rule.
 Enable|Whether this redirect is active or not. If not active, no redirections will be performed.
 Ignore parameters|Turn ON if you do not need the requested URL to have the querystring parameters matched with the From URL.
+Pass parameters|Turn ON to add the query string parameters of the requested URL (such as UTM tags) to the To URL. See the **Passing query parameters** section below for details.
 
 ### Redirect type
 
@@ -36,6 +37,29 @@ The redirect type indicates which HTTP header is returned to browsers or search 
 - **307 Temporarily Redirect**: it is the HTTP 1.1 successor of the 302 redirect. Major crawlers treat it like a 302 in most cases. It is useful when content is really moved only temporarily (such as during maintenance) AND the server has already been identified by the search engines as 1.1 compatible. Since it is essentially impossible to determine whether the search engines have identified a page as compatible, it is generally best to use a 302 redirect for content that has been temporarily moved.
 - **410 Content Deleted**: tells the search engines that the content is gone. If users visit this URL (without redirects), they will see a not found page. It is useful for pages that you deleted on your website.
 - **451 Content Unavailable for Legal Reasons**: it is useful when you are ordered by a judge to delete a page or if you get a notice and takedown request. This tells search engines that there was a post here and that you wanted to fulfill this request, but you cannot for legal reasons.
+
+### Passing query parameters
+
+When you redirect a campaign URL, you often want to keep its tracking parameters, such as `utm_source` or `utm_campaign`. To do that, turn ON **Ignore parameters**, then turn ON **Pass query string parameters to the destination URL**.
+
+Example: you redirect `old-post` to `https://example.com/new-post/`. A visitor opens:
+
+```text
+https://example.com/old-post/?utm_source=facebook&utm_campaign=sale
+```
+
+The visitor goes to:
+
+```text
+https://example.com/new-post/?utm_source=facebook&utm_campaign=sale
+```
+
+Some notes:
+
+- The option shows only when **Ignore parameters** is ON. It is not available for **Regex** redirects (use `$1` in the To URL instead) and for **410** redirects.
+- If the To URL already has query parameters, the plugin keeps them and adds the new parameters after them. For example, `new-post/?ref=promo` becomes `new-post/?ref=promo&utm_source=facebook`.
+- If a parameter is in both URLs, the plugin uses the value in the To URL.
+- The plugin passes **all** parameters, not only UTM tags. If the To URL is on another website, that website gets all the parameters too.
 
 ### Matching URLs
 
@@ -70,7 +94,7 @@ You can import your redirects by using the **Import** button.
 
 A new popup with instructions will appear that lets you upload the CSV file.
 
-Please note that your CSV file must have a header row and exactly 7 columns as follows:
+Please note that your CSV file must have a header row and 8 columns as follows. The last column (**Pass Parameters**) is optional, so CSV files with 7 columns still work:
 
 Column name|Data type|Description|Possible values|Sample
 ---|---|---|---|---
@@ -81,6 +105,7 @@ To|String|Destination URL||https://example.com/new-post/
 Note|String|Something to remind you about the redirects||
 Enable|Number|Is the redirect enabled?|0, 1|1
 Ignore Parameters|Number|Ignore URL's parameters if URL has parameters|0, 1|0
+Pass Parameters|Number|Add the requested URL's parameters to the destination URL. Used only when Ignore Parameters is 1, and not for regex or 410 redirects|0, 1|0
 
 You can also click **Download sample CSV file** to get a sample file and use it to fill up your redirects.
 
