@@ -34,9 +34,8 @@ The redirect type indicates which HTTP header is returned to browsers or search 
 
 - **301 Moved Permanently**: this is a permanent redirect that passes full link equity (ranking power) to the redirected page. In most instances, the 301 redirect is the best method for implementing redirects on a website.
 - **302 Found**: is used when the URL is changed temporarily.
-- **307 Temporarily Redirect**: it is the HTTP 1.1 successor of the 302 redirect. Major crawlers treat it like a 302 in most cases. It is useful when content is really moved only temporarily (such as during maintenance) AND the server has already been identified by the search engines as 1.1 compatible. Since it is essentially impossible to determine whether the search engines have identified a page as compatible, it is generally best to use a 302 redirect for content that has been temporarily moved.
-- **410 Content Deleted**: tells the search engines that the content is gone. If users visit this URL (without redirects), they will see a not found page. It is useful for pages that you deleted on your website.
-- **451 Content Unavailable for Legal Reasons**: it is useful when you are ordered by a judge to delete a page or if you get a notice and takedown request. This tells search engines that there was a post here and that you wanted to fulfill this request, but you cannot for legal reasons.
+- **307 Temporary Redirect**: a temporary redirect like 302, but the browser keeps the request method (a form submission stays a POST). Search engines treat it like a 302. For normal pages, 302 is the usual choice.
+- **410 Gone**: tells search engines that the content was removed for good. Visitors see the not found page, and search engines drop the URL faster than with a 404. Use it for pages you deleted and have no replacement for.
 
 ### Passing query parameters
 
