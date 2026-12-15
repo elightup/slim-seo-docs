@@ -6,14 +6,17 @@ Like [Facebook Open Graph Tags](/slim-seo/facebook-open-graph-tags/), X (Twitter
 
 Similar to Facebook Open Graph tags, X Card tags are auto generated. Slim SEO uses Summary Card with large image, so the posts appear beautifully and more attractive on Twitter.
 
-Slim SEO only outputs the needed tags. Here is the reference:
+Slim SEO only outputs the needed tags. X reads the title and description from the Open Graph tags, so Slim SEO doesn't repeat them. Here is the reference:
 
 | Tag | Description |
 | --- | --- |
 | `twitter:card` | Card type: always `summary_large_image`. |
-| `twitter:title` | Title: uses Open Graph tag `og:title`. |
-| `twitter:description` | Description: uses Open Graph tag `og:description`. |
 | `twitter:image` | Image URL: fallback to the featured image, then the first image in the post content, then the global social image (set in **Settings > Slim SEO > Social**) if no image is set. |
+| `twitter:site` | X account of the website, set in **Settings > Slim SEO > Social**. Only output if set. |
+
+The title and description come from the Open Graph tags `og:title` and `og:description`.
+
+To learn more about card types, image sizes and how to test your cards, see our guide on [Open Graph and Twitter Cards](https://wpslimseo.com/open-graph/).
 
 ## How to change the image when sharing on X?
 
