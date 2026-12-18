@@ -18,6 +18,8 @@ Link juice is the term used in the SEO world to refer to the value or equity pas
 
 Nofollow links also drive traffic to the target website (despite leaving rankings untouched) and help increase brand awareness.
 
+For a full explanation of [rel nofollow](https://wpslimseo.com/rel-nofollow/), sponsored and ugc, including when to use each one, see our guide to rel nofollow and dofollow in WordPress.
+
 ## Sponsored links
 
 Sponsored links are links with the `rel="sponsored"` attribute. They are specifically used for paid or promotional links.
